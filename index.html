@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>佳剑认识倒计时</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #FFC0CB;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #000; /* 黑边文字效果 */
+            margin-bottom: 10px;
+        }
+        .sub-title {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .tip-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+        .countdown-text {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 0 #000;
+        }
+        #timer {
+            font-size: 8rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 60px;
+        }
+        .contact {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-title">yoshiki kinari<br>认识即爱得死去活来</div>
+    <div class="tip-text">(佳剑一起喵喵喵)</div>
+    <div class="countdown-text">12小时<br>倒计时</div>
+    <div id="timer">00:00:00</div>
+    <div class="contact">联系我们</div>
+
+    <script>
+        // 设置倒计时结束时间（12小时后）
+        const endTime = new Date().getTime() + 12 * 60 * 60 * 1000;
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = endTime - now;
+
+            if (distance <= 0) {
+                document.getElementById("timer").textContent = "00:00:00";
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            // 计算时、分、秒
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // 补零显示
+            const displayHours = String(hours).padStart(2, '0');
+            const displayMinutes = String(minutes).padStart(2, '0');
+            const displaySeconds = String(seconds).padStart(2, '0');
+
+            document.getElementById("timer").textContent = `${displayHours}:${displayMinutes}:${displaySeconds}`;
+        }
+
+        // 每秒更新一次
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // 页面加载时立即执行一次
+</script>
+
+
+    </script>
+</body>
+</html>
+
